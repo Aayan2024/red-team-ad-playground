@@ -1,0 +1,79 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">AD Red Team Lab — Network Topology</text>
+  <text x="450" y="62" text-anchor="middle" font-size="13" fill="#666666">Host-only network 192.168.56.0/24 (VirtualBox) — isolated from the real LAN</text>
+
+  <!-- Host machine outer box -->
+  <rect x="60" y="90" width="780" height="470" rx="10" fill="#fafafa" stroke="#cccccc" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="80" y="115" font-size="13" font-weight="600" fill="#888888">Physical Host (VirtualBox) — from Vagrantfile</text>
+
+  <!-- Host-only switch bar -->
+  <rect x="140" y="148" width="620" height="34" rx="6" fill="#e8edf5" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="450" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1F3864">Host-Only Adapter — 192.168.56.0/24</text>
+
+  <!-- DC01 -->
+  <g>
+    <rect x="120" y="255" width="200" height="130" rx="8" fill="#1F3864"/>
+    <text x="220" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">DC01</text>
+    <text x="220" y="304" text-anchor="middle" font-size="11" fill="#dbe3f0">config.vm.define "DC01"</text>
+    <text x="220" y="322" text-anchor="middle" font-size="11" fill="#dbe3f0">VirtualBox name: AD-Lab-DC01</text>
+    <text x="220" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">192.168.56.10</text>
+    <text x="220" y="366" text-anchor="middle" font-size="11" fill="#c3cfe4">redlab.local (REDLAB)</text>
+  </g>
+  <!-- DC01 provisioning scripts -->
+  <rect x="120" y="395" width="200" height="86" rx="6" fill="#eef1f8" stroke="#c7d1e6" stroke-width="1"/>
+  <text x="220" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F3864">Provisioners (in order)</text>
+  <text x="220" y="428" text-anchor="middle" font-size="10" fill="#33415e">scripts/dc-promote.ps1</text>
+  <text x="220" y="443" text-anchor="middle" font-size="10" fill="#33415e">reload</text>
+  <text x="220" y="458" text-anchor="middle" font-size="10" fill="#33415e">scripts/create-ad-objects.ps1</text>
+  <text x="220" y="473" text-anchor="middle" font-size="10" fill="#33415e">scripts/vulnerable-config.ps1</text>
+
+  <!-- SRV01 -->
+  <g>
+    <rect x="350" y="255" width="200" height="130" rx="8" fill="#3d5a99"/>
+    <text x="450" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SRV01</text>
+    <text x="450" y="304" text-anchor="middle" font-size="11" fill="#e3e9f5">config.vm.define "SRV01"</text>
+    <text x="450" y="322" text-anchor="middle" font-size="11" fill="#e3e9f5">VirtualBox name: AD-Lab-SRV01</text>
+    <text x="450" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">192.168.56.11</text>
+    <text x="450" y="366" text-anchor="middle" font-size="11" fill="#c9d5ea">hosts svc_sql SPN</text>
+  </g>
+  <!-- SRV01 provisioning scripts -->
+  <rect x="350" y="395" width="200" height="86" rx="6" fill="#eef1f8" stroke="#c7d1e6" stroke-width="1"/>
+  <text x="450" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F3864">Provisioners</text>
+  <text x="450" y="430" text-anchor="middle" font-size="10" fill="#33415e">scripts/member-join.ps1</text>
+  <text x="450" y="445" text-anchor="middle" font-size="10" fill="#33415e">arg: 192.168.56.10</text>
+
+  <!-- WS01 -->
+  <g>
+    <rect x="580" y="255" width="200" height="130" rx="8" fill="#6a85b8"/>
+    <text x="680" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">WS01</text>
+    <text x="680" y="304" text-anchor="middle" font-size="11" fill="#eef1f8">config.vm.define "WS01"</text>
+    <text x="680" y="322" text-anchor="middle" font-size="11" fill="#eef1f8">VirtualBox name: AD-Lab-WS01</text>
+    <text x="680" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">192.168.56.12</text>
+    <text x="680" y="366" text-anchor="middle" font-size="11" fill="#dbe2f0">jdoe logs on here</text>
+  </g>
+  <!-- WS01 provisioning scripts -->
+  <rect x="580" y="395" width="200" height="86" rx="6" fill="#eef1f8" stroke="#c7d1e6" stroke-width="1"/>
+  <text x="680" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F3864">Provisioners</text>
+  <text x="680" y="430" text-anchor="middle" font-size="10" fill="#33415e">scripts/member-join.ps1</text>
+  <text x="680" y="445" text-anchor="middle" font-size="10" fill="#33415e">arg: 192.168.56.10</text>
+
+  <!-- Connectors from switch to boxes -->
+  <line x1="220" y1="182" x2="220" y2="255" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="450" y1="182" x2="450" y2="255" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="680" y1="182" x2="680" y2="255" stroke="#555555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="120" y="500" width="660" height="42" rx="6" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="140" y="518" font-size="11.5" font-weight="600" fill="#333333">Build order:</text>
+  <text x="220" y="518" font-size="11.5" fill="#555555">vagrant up DC01  →  vagrant up SRV01 WS01</text>
+  <text x="140" y="535" font-size="10.5" fill="#888888">All hostnames, IPs, and script paths above are pulled directly from the project Vagrantfile.</text>
+</svg>
